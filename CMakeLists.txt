@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.25)
+project(uin_campus CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(uin_campus_core
+    src/version.cpp
+    src/regles.cpp
+    src/saisie.cpp
+)
+
+target_include_directories(uin_campus_core PUBLIC include)
+
+add_executable(uin-campus app/main.cpp)
+target_link_libraries(uin-campus PRIVATE uin_campus_core)
