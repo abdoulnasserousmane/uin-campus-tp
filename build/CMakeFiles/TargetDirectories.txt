@@ -1,4 +1,0 @@
-/home/abdoul-nasser-ousmane/uin-campus/build/CMakeFiles/uin_campus_core.dir
-/home/abdoul-nasser-ousmane/uin-campus/build/CMakeFiles/uin-campus.dir
-/home/abdoul-nasser-ousmane/uin-campus/build/CMakeFiles/edit_cache.dir
-/home/abdoul-nasser-ousmane/uin-campus/build/CMakeFiles/rebuild_cache.dir
