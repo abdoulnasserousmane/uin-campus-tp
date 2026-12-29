@@ -8,6 +8,7 @@ add_library(uin_campus_core
     src/version.cpp
     src/regles.cpp
     src/saisie.cpp
+    src/calculs.cpp
 )
 
 target_include_directories(uin_campus_core PUBLIC include)
