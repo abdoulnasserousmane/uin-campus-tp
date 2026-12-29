@@ -14,15 +14,16 @@ enum class Mention { Ajourne, Passable, AssezBien, Bien, TresBien };
 /// Seuils d'acces aux mentions Passable, Assez bien, Bien et Tres bien.
 inline constexpr std::array seuilsMentions{10.0, 12.0, 14.0, 16.0};
 
-static_assert(seuilsMentions.size() == 4, "Un seuil par mention au-dessus d'Ajourne");
+static_assert(seuilsMentions.size() == 4,
+              "Un seuil par mention au-dessus d'Ajourne");
 static_assert(seuilsMentions[0] == seuilValidation,
               "La mention Passable commence au seuil de validation");
 
 constexpr bool estNoteValide(double note) {
-    return note >= noteMin && note <= noteMax;
+  return note >= noteMin && note <= noteMax;
 }
 
 Mention mentionPour(double moyenne);
 std::string_view libelle(Mention mention);
 
-}  // namespace uin
+} // namespace uin

@@ -6,10 +6,10 @@
 namespace uin {
 
 struct Statistiques {
-    double minimum{};
-    double maximum{};
-    double moyenne{};
-    double ecartType{};
+  double minimum{};
+  double maximum{};
+  double moyenne{};
+  double ecartType{};
 };
 
 [[nodiscard]] double somme(std::span<const double> valeurs);
@@ -17,7 +17,8 @@ struct Statistiques {
 /// @pre notes n'est pas vide
 [[nodiscard]] double moyenne(std::span<const double> notes);
 
-/// @pre notes n'est pas vide, meme taille que coefficients, somme des coefficients > 0
+/// @pre notes n'est pas vide, meme taille que coefficients, somme des
+/// coefficients > 0
 [[nodiscard]] double moyenne(std::span<const double> notes,
                              std::span<const double> coefficients);
 
@@ -29,4 +30,4 @@ struct Statistiques {
 
 [[nodiscard]] double arrondir(double valeur, int decimales = 2);
 
-}  // namespace uin
+} // namespace uin
