@@ -10,6 +10,7 @@ add_library(uin_campus_core
     src/saisie.cpp
     src/calculs.cpp
     src/etudiant.cpp
+    src/carte_campus.cpp
     src/ue.cpp
     src/note.cpp
 )
