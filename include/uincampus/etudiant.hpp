@@ -4,53 +4,55 @@
 #include "uincampus/regles.hpp"
 #include "uincampus/ue.hpp"
 
+#include <initializer_list>
 #include <string>
 #include <vector>
 
 namespace uin {
 
-/// Note obtenue par un etudiant dans une UE.
+/// Identité civile d'un étudiant (agrégat à initialiser avec des initialiseurs désignés).
+struct Identite {
+    std::string matricule;
+    std::string nom;
+    std::string prenom;
+};
+
+/// Note obtenue par un étudiant dans une UE.
 struct ResultatUE {
     UE ue;
     Note note;
 };
 
-/// Etudiant inscrit a l'UIN.
-/// Invariants : matricule, nom et prenom non vides ; au plus un resultat par code d'UE.
+/// Étudiant inscrit à l'UIN.
+/// Invariants : matricule, nom et prénom non vides ; au plus un résultat par code d'UE.
 class Etudiant {
 public:
-    /// @throws std::invalid_argument si le matricule, le nom ou le prenom est vide
-    Etudiant(std::string matricule, std::string nom, std::string prenom);
+    /// @throws std::invalid_argument si le matricule, le nom ou le prénom est vide
+    explicit Etudiant(Identite identite);
 
-    [[nodiscard]] const std::string& matricule() const { return matricule_; }
-    [[nodiscard]] const std::string& nom() const { return nom_; }
-    [[nodiscard]] const std::string& prenom() const { return prenom_; }
+    /// Étudiant et ses premiers résultats (un résultat en double remplace le précédent).
+    /// @throws std::invalid_argument si l'identité est invalide
+    Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats);
+
+    [[nodiscard]] const std::string& matricule() const { return identite_.matricule; }
+    [[nodiscard]] const std::string& nom() const { return identite_.nom; }
+    [[nodiscard]] const std::string& prenom() const { return identite_.prenom; }
     [[nodiscard]] std::string nomComplet() const;
 
-    /// Enregistre la note obtenue dans une UE.
-    /// Si l'UE figure deja dans les resultats, sa note est remplacee.
     void enregistrerResultat(const UE& ue, Note note);
 
     [[nodiscard]] const std::vector<ResultatUE>& resultats() const { return resultats_; }
     [[nodiscard]] bool aDesResultats() const { return !resultats_.empty(); }
 
-    /// Moyenne ponderee par les coefficients des UE.
     /// @pre aDesResultats()
     [[nodiscard]] double moyenne() const;
-
-    /// Somme des credits des UE validees.
     [[nodiscard]] int creditsObtenus() const;
-
-    /// Somme des credits de toutes les UE presentes dans les resultats.
     [[nodiscard]] int creditsInscrits() const;
-
     /// @pre aDesResultats()
     [[nodiscard]] Mention mention() const;
 
 private:
-    std::string matricule_;
-    std::string nom_;
-    std::string prenom_;
+    Identite identite_;
     std::vector<ResultatUE> resultats_;
 };
 

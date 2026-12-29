@@ -81,7 +81,11 @@ int main(int argc, char* argv[]) {
         const std::string matricule = uin::lireTexteNonVide("Matricule : ");
         const std::string nom = uin::lireTexteNonVide("Nom : ");
         const std::string prenom = uin::lireTexteNonVide("Prenom : ");
-        uin::Etudiant etudiant{matricule, nom, prenom};
+        uin::Etudiant etudiant{uin::Identite{
+            .matricule = matricule,
+            .nom = nom,
+            .prenom = prenom,
+        }};
 
         const int nbUE = uin::lireEntier("Nombre d'UE (1 a 30) : ", 1, 30);
         for (int i = 1; i <= nbUE; ++i) {

@@ -1,27 +1,30 @@
 #include "uincampus/etudiant.hpp"
 
-#include <cassert>
 #include <format>
 #include <stdexcept>
 #include <utility>
 
 namespace uin {
 
-Etudiant::Etudiant(std::string matricule, std::string nom, std::string prenom)
-    : matricule_{std::move(matricule)},
-      nom_{std::move(nom)},
-      prenom_{std::move(prenom)} {
-    if (matricule_.empty()) {
-        throw std::invalid_argument("Etudiant : le matricule est obligatoire");
+Etudiant::Etudiant(Identite identite) : identite_(std::move(identite)) {
+    if (identite_.matricule.empty()) {
+        throw std::invalid_argument("Étudiant : le matricule est obligatoire");
     }
-    if (nom_.empty() || prenom_.empty()) {
+    if (identite_.nom.empty() || identite_.prenom.empty()) {
         throw std::invalid_argument(
-            std::format("Etudiant {} : le nom et le prenom sont obligatoires", matricule_));
+            std::format("Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule));
+    }
+}
+
+Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats)
+    : Etudiant(std::move(identite)) {
+    for (const auto& [ue, note] : resultats) {
+        enregistrerResultat(ue, note);
     }
 }
 
 std::string Etudiant::nomComplet() const {
-    return std::format("{} {}", prenom_, nom_);
+    return std::format("{} {}", identite_.prenom, identite_.nom);
 }
 
 void Etudiant::enregistrerResultat(const UE& ue, Note note) {
@@ -31,34 +34,37 @@ void Etudiant::enregistrerResultat(const UE& ue, Note note) {
             return;
         }
     }
-    resultats_.push_back(ResultatUE{ue, note});
+    resultats_.push_back(ResultatUE{.ue = ue, .note = note});
 }
+
+} // namespace uin
+
+namespace uin {
 
 double Etudiant::moyenne() const {
-    assert(aDesResultats() && "Etudiant::moyenne() : aucun resultat");
-    double sommePonderee{0.0};
-    double sommeCoefficients{0.0};
-    for (const auto& [ue, note] : resultats_) {
-        sommePonderee += note.valeur() * ue.coefficient();
-        sommeCoefficients += ue.coefficient();
+    double sommePonderee = 0.0;
+    double sommeCoefficients = 0.0;
+    for (const auto& r : resultats_) {
+        sommePonderee += r.note.valeur() * r.ue.coefficient();
+        sommeCoefficients += r.ue.coefficient();
     }
-    return sommePonderee / sommeCoefficients;
+    return sommeCoefficients > 0.0 ? sommePonderee / sommeCoefficients : 0.0;
 }
 
-int Etudiant::creditsObtenus() const {
-    int total{0};
-    for (const auto& [ue, note] : resultats_) {
-        if (note.estValidante()) {
-            total += ue.credits();
-        }
+int Etudiant::creditsInscrits() const {
+    int total = 0;
+    for (const auto& r : resultats_) {
+        total += r.ue.credits();
     }
     return total;
 }
 
-int Etudiant::creditsInscrits() const {
-    int total{0};
-    for (const ResultatUE& resultat : resultats_) {
-        total += resultat.ue.credits();
+int Etudiant::creditsObtenus() const {
+    int total = 0;
+    for (const auto& r : resultats_) {
+        if (r.note.estValidante()) {
+            total += r.ue.credits();
+        }
     }
     return total;
 }
