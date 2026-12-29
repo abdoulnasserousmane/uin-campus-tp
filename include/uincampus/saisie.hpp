@@ -17,4 +17,5 @@ namespace uin {
     /// Lit une note valide : accepte la virgule décimale.
     double lireNote(std::string_view invite);
 
+std::string lireTexteNonVide(std::string_view invite);
 } // namespace uin

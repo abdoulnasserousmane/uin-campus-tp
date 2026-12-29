@@ -84,3 +84,17 @@ double lireNote(std::string_view invite) {
 }
 
 }  // namespace uin
+
+namespace uin {
+
+std::string lireTexteNonVide(std::string_view invite) {
+    while (std::cin) {
+        std::string ligne = lireLigne(invite);
+        if (ligne.find_first_not_of(" \t") != std::string::npos) {
+            return ligne;
+        }
+        std::cout << "Ce champ est obligatoire.\n";
+    }
+    return {};
+}
+}

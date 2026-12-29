@@ -9,6 +9,9 @@ add_library(uin_campus_core
     src/regles.cpp
     src/saisie.cpp
     src/calculs.cpp
+    src/etudiant.cpp
+    src/ue.cpp
+    src/note.cpp
 )
 
 target_include_directories(uin_campus_core PUBLIC include)
