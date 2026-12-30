@@ -48,3 +48,12 @@ private:
 };
 
 } // namespace uin
+
+#include <format>
+
+template <>
+struct std::formatter<uin::Matricule> : std::formatter<std::string_view> {
+    auto format(const uin::Matricule& m, std::format_context& ctx) const {
+        return std::formatter<std::string_view>::format(m.texte(), ctx);
+    }
+};
