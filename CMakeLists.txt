@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(uin_campus_core
     src/version.cpp
+  src/tp12_compat.cpp
     src/regles.cpp
     src/saisie.cpp
     src/calculs.cpp

@@ -1,3 +1,4 @@
+#include "uincampus/version.hpp"
 #include "uincampus/etudiant.hpp"
 #include "uincampus/matricule.hpp"
 #include "uincampus/note.hpp"
@@ -15,9 +16,6 @@
 #include <vector>
 
 namespace uin {
-std::string version();
-void afficherReleve(const Etudiant& etudiant);
-double arrondir(double valeur);
 } // namespace uin
 
 namespace {
@@ -65,6 +63,10 @@ void afficherClassement(const uin::Promotion& promotion) {
 }
 
 } // namespace
+
+namespace uin { class Etudiant; void afficherReleve(const Etudiant& etudiant); }
+
+namespace uin { double arrondir(double valeur); }
 
 int main() {
     try {
