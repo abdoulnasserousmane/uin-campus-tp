@@ -8,3 +8,4 @@
 #include "uincampus/ue.hpp"
 #include "uincampus/version.hpp"
 #include "uincampus/promotion.hpp"
+#include "uincampus/matricule.hpp"
